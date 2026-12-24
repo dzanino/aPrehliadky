@@ -85,3 +85,10 @@
     if (clicks >= 3) { clicks = 0; open(); }
   });
 })();
+
+/* Cena Fotograme3ka 3D od 1. 1. 2027: texty data-c27="off" sa skryjú a "on" ukážu. Náhľad: ?c27=1 */
+(function () {
+  var c27 = Date.now() >= Date.parse('2027-01-01T00:00:00+01:00') || /[?&]c27=1/.test(location.search);
+  if (!c27) return;
+  document.querySelectorAll('[data-c27]').forEach(function (e) { e.hidden = e.getAttribute('data-c27') !== 'on'; });
+})();
